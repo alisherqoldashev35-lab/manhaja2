@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al-Manhaj A2 · 1-bob</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#1d2330;--mut:#6b7280;--pri:#1f5fa8;--ok:#1e9e5a;--okbg:#dcf5e7;--bad:#d7263d;--badbg:#fde0e4;--bd:#e3dfd3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1e232c;--tx:#eef0f4;--mut:#9aa3b2;--pri:#6aa6ec;--ok:#46d28a;--okbg:#17382a;--bad:#ff6b7f;--badbg:#42202a;--bd:#2c3340;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1e232c;--tx:#eef0f4;--mut:#9aa3b2;--pri:#6aa6ec;--ok:#46d28a;--okbg:#17382a;--bad:#ff6b7f;--badbg:#42202a;--bd:#2c3340;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 14px 90px}
+h1{font-size:19px;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+h2{font-size:15px;margin:20px 0 8px;color:var(--pri)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;font-size:26px;line-height:1.5}
+.uz{color:var(--mut);font-size:14px;margin-top:2px}
+.card.w{cursor:pointer}
+.card.w:active,.ph:active{transform:scale(.98)}
+.ph{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.ph .ar{flex:1;font-size:23px}
+.ph small{color:var(--mut);font-size:12px;max-width:34%}
+button{font:inherit;cursor:pointer}
+.ico{border:1px solid var(--bd);background:var(--bg);border-radius:50%;width:38px;height:38px;color:var(--tx);flex:none}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--bd)}
+.big{display:block;width:100%;max-width:532px;margin:0 auto;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:600}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--pri);border-radius:16px 16px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.25);display:none;max-height:70%;overflow:auto;z-index:5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin:10px 0}
+.chip{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:4px 10px;text-align:center}
+.chip .ar{font-size:21px}
+.chip div:last-child{font-size:12px;color:var(--mut);direction:ltr}
+.row{display:flex;gap:8px;align-items:center}
+.q{text-align:center;margin:18px 0}
+.q .ar{font-size:38px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:13px;margin-bottom:8px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);width:0}
+#st{min-height:20px;font-size:14px;margin-top:6px}
+.hide{display:none}
+</style></head>
+<body><main>
+<div id="list">
+  <h1>Al-Manhaj Al-Alami · A2</h1>
+  <div class="sub">12 ta bobning lug‘ati. Bobni tanlang.</div>
+  <div id="units"></div>
+</div>
+
+<div id="home" class="hide">
+  <div class="row"><button class="ico" onclick="toList()" aria-label="Bob ro‘yxati">←</button><div><h1 id="ut" style="margin:0"></h1><div class="sub" id="up" style="margin:0"></div></div></div>
+  <h2>Lug‘at · المفردات</h2>
+  <div class="grid" id="words"></div>
+  <h2>Birikmalar · التراكيب (bossangiz tarjimasi chiqadi)</h2>
+  <div id="phr"></div>
+  <div class="cta"><button class="big" onclick="startQ()">Testni boshlash</button></div>
+</div>
+
+<div id="quiz" class="hide">
+  <div class="row"><button class="ico" onclick="back()" aria-label="Orqaga">←</button><div class="bar" style="flex:1"><i id="pb"></i></div><span id="pn" class="sub" style="margin:0"></span></div>
+  <div class="q"><div class="ar" id="qa"></div><button class="ico" id="qs" style="margin-top:8px">🔊</button></div>
+  <div id="opts"></div>
+  <div class="cta hide" id="nx"><button class="big" onclick="next()">Keyingisi</button></div>
+</div>
+
+<div id="res" class="hide">
+  <div class="q"><h1 id="rt"></h1><div class="sub">To‘g‘ri javoblar soni</div></div>
+  <button class="big" onclick="startQ()">Qayta boshlash</button>
+  <button class="big" style="margin-top:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd)" onclick="back()">Lug‘atga qaytish</button>
+</div>
+
+<div class="sheet" id="sh">
+  <div class="row"><div class="ar" id="sa" style="flex:1"></div>
+    <button class="ico" id="ss" aria-label="Tinglash">🔊</button>
+    <button class="ico" id="sm" aria-label="Gapirib ko‘rish">🎤</button>
+    <button class="ico" onclick="sh.style.display='none'" aria-label="Yopish">✕</button></div>
+  <div class="chips" id="sc"></div>
+  <div><b id="su"></b></div>
+  <div id="st"></div>
+</div>
+</main>
+<script>
+const D=[
+["1","الصداقة","Do‘stlik",8,
+"الإِعْجابُ=yoqtirish, like|المَتْحَفُ=muzey|تَواصُلٌ=aloqa, muloqot|حَجَزَ=band qildi (bron)|المُشارَكَةُ=qatnashish, ulashish|يُزْعِجُ=bezovta qiladi|أَتَحَمَّلُ=chidayman|أَخْسَرُ=yutqazaman|التَّعْليقُ=izoh (komment)|مُشْرِفٌ=nazoratchi, rahbar",
+"مَوْقِعُ التَّواصُلِ الاجْتِماعِيِّ=Ijtimoiy tarmoq sayti=مَوْقِعُ:sayt/التَّواصُلِ:aloqa/الاجْتِماعِيِّ:ijtimoiy|كُلُّ شَيْءٍ عَلى ما يُرامُ=Hammasi joyida=كُلُّ:har/شَيْءٍ:narsa/عَلى:…da/ما:nima/يُرامُ:istaladi|يُزْعِجُني=Meni bezovta qiladi=يُزْعِجُ:bezovta qiladi/ـني:meni|تَدْفَعُ النُّقودَ=Pul to‘laysan=تَدْفَعُ:to‘laysan/النُّقودَ:pullar|أَراكَ لاحِقًا=Keyinroq ko‘rishamiz=أَراكَ:seni ko‘raman/لاحِقًا:keyinroq|هَوِّنْ عَلَيْكَ=Xafa bo‘lma, o‘zingni bos=هَوِّنْ:yengil ol/عَلَيْكَ:o‘zingga"],
+["2","الاحتفال والمناسبات","Bayram va tadbirlar",26,
+"نجاح=muvaffaqiyat|جهد=harakat, kuch|انتهاء=tugash|يكمل=davom ettiradi, to‘ldiradi|تجهيز=tayyorlash|حفل زفاف=to‘y marosimi|انتبه=e’tibor ber|الزينة=bezak|هدية=sovg‘a|استقبال=kutib olish",
+"أحلى من العسل=Asaldan shirin=أحلى:shirinroq/من:…dan/العسل:asal|يوفق بين=O‘rtasini yarashtiradi=يوفق:yarashtiradi/بين:orasi|بمجرد أن=…ishi bilanoq=بمجرد:shunchaki/أن:ki|لكل حادثة حديث=Har voqeaning o‘z gapi bor=لكل:har bir/حادثة:voqea/حديث:gap|فارغو الأيدي=Quruq qo‘l=فارغو:bo‘sh/الأيدي:qo‘llar|تكاليف الزواج=To‘y xarajatlari=تكاليف:xarajatlar/الزواج:nikoh|ما زال=Hali ham=ما:inkor/زال:yo‘qoldi|مبارك النجاح=Muvaffaqiyat muborak=مبارك:muborak/النجاح:muvaffaqiyat"],
+["3","البحث عن شقة","Kvartira izlash",44,
+"حجز=bron|شرفة=balkon|احمل=ko‘tar, olib bor|إحضار=olib kelish|استمارة=anketa|يخفض=pasaytiradi|مرهق=charchagan|مواصفات=xususiyatlar|وجد=topdi|أثاث=mebel",
+"موظف الاستقبال=Qabulxona xodimi=موظف:xodim/الاستقبال:qabul|تطل على=…ga qaraydi (ko‘rinish)=تطل:qaraydi/على:ustiga|عقد الشقة=Kvartira shartnomasi=عقد:shartnoma/الشقة:kvartira|خدمة التوصيل=Yetkazib berish xizmati=خدمة:xizmat/التوصيل:yetkazish|على بركة الله=Alloh nomi bilan=على:ustida/بركة:baraka/الله:Alloh|لا شكر على واجب=Arzimaydi=لا:yo‘q/شكر:minnatdorchilik/على:uchun/واجب:burch|طابت ليلتك=Xayrli tun=طابت:yaxshi bo‘lsin/ليلتك:kechang|وقتما تحب=Xohlagan vaqtingda=وقتما:qachon/تحب:yoqtirasan|مبارك عليكم=Muborak bo‘lsin=مبارك:muborak/عليكم:sizlarga|تحت أمرك=Xizmatingizga tayyorman=تحت:ostida/أمرك:amring"],
+["4","الطقس والملابس","Ob-havo va kiyim",62,
+"حار=issiq|بارد=sovuq|مثلج=qorli|ممطر=yomg‘irli|متقلب=o‘zgaruvchan|تستعد=tayyorlanasan|معتدل=mo‘tadil|مشمس=quyoshli|معطف=palto|ارتداء=kiyish|أفسد=buzdi|تنسى=unutasan",
+"زخات المطر=Yomg‘ir shitirlashi=زخات:tomchilar/المطر:yomg‘ir|الاهتمام بـ=…ga e’tibor=الاهتمام:e’tibor/بـ:bilan|رابطة عنق=Galstuk=رابطة:bog‘ich/عنق:bo‘yin|الملابس القطنية=Paxta kiyimlar=الملابس:kiyimlar/القطنية:paxtali|ينصح بـ=…ni tavsiya qiladi=ينصح:maslahat beradi/بـ:bilan|ننتقل إلى=…ga o‘tamiz=ننتقل:o‘tamiz/إلى:ga|نشرة الأخبار=Yangiliklar dasturi=نشرة:byulleten/الأخبار:yangiliklar|مقابلة عمل=Ish suhbati=مقابلة:suhbat/عمل:ish"],
+["5","البيع والشراء","Savdo",80,
+"تخفيضات=chegirmalar|أنواع=turlar|أسعار=narxlar|بضائع=tovarlar|يقيس=o‘lchaydi|القطن=paxta|تفسد=buziladi|واسع=keng|ضيق=tor|يبدأ ≠ ينتهي=boshlanadi ≠ tugaydi",
+"على غير العادة=Odatdagidan farqli=على:ustida/غير:boshqa/العادة:odat|غرفة تبديل الملابس=Kiyim almashtirish xonasi=غرفة:xona/تبديل:almashtirish/الملابس:kiyimlar|فرصة لن تعوض=Qaytib kelmas imkoniyat=فرصة:imkoniyat/لن:hech/تعوض:o‘rni to‘ladi|لا تكفي=Yetarli emas=لا:yo‘q/تكفي:yetadi|اللحوم المثلجة=Muzlatilgan go‘sht=اللحوم:go‘shtlar/المثلجة:muzlatilgan|من أجل ذلك=Shu sababli=من:dan/أجل:sabab/ذلك:shu"],
+["6","اعتن بنفسك","O‘zingga qara",98,
+"تؤذي=og‘ritadi|صداع=bosh og‘rig‘i|أصابتني=meni tutdi|يكره=yomon ko‘radi|مسكنات=og‘riq qoldiruvchilar|يفحص=tekshiradi|خاصة=ayniqsa|الراحة=dam|باستمرار=doimo|استلقى=yotdi",
+"أقراص مسكنة=Og‘riq qoldiruvchi tabletkalar=أقراص:tabletkalar/مسكنة:og‘riq qoldiruvchi|بالرغم من=…ga qaramay=بالرغم:qaramay/من:dan|يساعد على=…ga yordam beradi=يساعد:yordam beradi/على:ga|وصفة علاجية=Dori retsepti=وصفة:retsept/علاجية:davolovchi|عصائر معلبة=Konserva sharbatlar=عصائر:sharbatlar/معلبة:bankadagi|أنصحك بـ=Senga …ni maslahat beraman=أنصحك:maslahat beraman/بـ:bilan|أريد أي شيء=Istalgan narsani xohlayman=أريد:xohlayman/أي:har qanday/شيء:narsa|مواد حافظة=Konservantlar=مواد:moddalar/حافظة:saqlovchi|تحتوي على=…ni o‘z ichiga oladi=تحتوي:o‘z ichiga oladi/على:ni|مياه غازية=Gazlangan suv=مياه:suv/غازية:gazli"],
+["7","البحث عن عمل","Ish izlash",114,
+"تنشر=e’lon qiladi|أتحمل=chidayman|يناسب=mos keladi|تغير=o‘zgartirasan|تترك=tashlab ketasan|يحدد=belgilaydi|المتوقع=kutilgan|أتصفح=ko‘rib chiqaman|يكفي=yetadi|تستمر=davom etadi",
+"سنوات الخبرة=Tajriba yillari=سنوات:yillar/الخبرة:tajriba|عفا عليه الزمن=Eskirgan=عفا:o‘chdi/عليه:unga/الزمن:zamon|فرصة عمل=Ish imkoniyati=فرصة:imkoniyat/عمل:ish|مختصة بـ=…ga ixtisoslashgan=مختصة:ixtisoslashgan/بـ:bilan|يتراوح بين=…orasida o‘zgaradi=يتراوح:o‘zgaradi/بين:orasi|وسائل التواصل الاجتماعي=Ijtimoiy tarmoqlar=وسائل:vositalar/التواصل:aloqa/الاجتماعي:ijtimoiy"],
+["8","الأطعمة الجاهزة","Tayyor ovqatlar",132,
+"المقبلات=ishtaha ochar taomlar|لذيذ=mazali|علبة=quti, banka|الحساب=hisob|جاهز=tayyor|يأتي=keladi|يمزح=hazillashadi|يجوع=ochiqadi|يجتمع=yig‘iladi|يستغرق=vaqt oladi",
+"مياه غازية=Gazlangan suv=مياه:suv/غازية:gazli|ضارة بـ=…ga zararli=ضارة:zararli/بـ:bilan|أطعمة سريعة=Tez tayyor ovqatlar=أطعمة:taomlar/سريعة:tez|مليئة بـ=…ga to‘la=مليئة:to‘la/بـ:bilan|يؤدي إلى=…ga olib keladi=يؤدي:olib keladi/إلى:ga"],
+["9","أماكن تاريخية","Tarixiy joylar",148,
+"بني=qurildi|مزين=bezatilgan|تماثيل=haykallar|رحلة=sayohat|سائح=turist|تحمي=himoya qiladi|يعتقد=ishonadi|يشبه=o‘xshaydi|مجاورة=qo‘shni, yonma-yon|يستعمل=ishlatadi",
+"الحدائق المعلقة=Osma bog‘lar=الحدائق:bog‘lar/المعلقة:osilgan|عجائب الدنيا السبع=Dunyoning yetti mo‘jizasi=عجائب:mo‘jizalar/الدنيا:dunyo/السبع:yetti|مليئة بـ=…ga to‘la=مليئة:to‘la/بـ:bilan|تعد من=…dan hisoblanadi=تعد:hisoblanadi/من:dan|تقريبا من=…ga yaqin=تقريبا:taxminan/من:dan|من المعروف أن=Ma’lumki, …=من:dan/المعروف:ma’lum/أن:ki"],
+["10","في الطريق","Yo‘lda",166,
+"مواصلات=transport|تائه=adashgan|نتقابل=uchrashamiz|نسي=unutdi|صعد=chiqdi|المقابل=qarshi tomon|عنوان=manzil|يعبر=kesib o‘tadi|إصلاح=ta’mirlash|محطة=bekat",
+"قطار الأنفاق=Metro=قطار:poyezd/الأنفاق:tunnellar|بطاقة المواصلات=Transport kartasi=بطاقة:karta/المواصلات:transport|منذ زمن طويل=Uzoq vaqtdan beri=منذ:beri/زمن:vaqt/طويل:uzun|الاتجاه المعاكس=Teskari yo‘nalish=الاتجاه:yo‘nalish/المعاكس:teskari|خرائط جوجل=Google xaritalar=خرائط:xaritalar/جوجل:Google|ضل الطريق=Yo‘ldan adashdi=ضل:adashdi/الطريق:yo‘l"],
+["11","شخصيات إسلامية","Islomiy shaxslar",180,
+"يقنع=ishontiradi|حلقة=davra, dars halqasi|مذهب=mazhab|تحمل=chidadi|ابتكر=yangilik yaratdi|أداء=ijro, ado etish|رعاية=g‘amxo‘rlik|تشجيع=rag‘batlantirish|نشأ=o‘sdi|جراحة=jarrohlik",
+"التحق بـ=…ga kirdi=التحق:qo‘shildi/بـ:ga|تتلمذ على=…dan o‘qidi=تتلمذ:shogird bo‘ldi/على:ustida|مشهورا بـ=…bilan mashhur=مشهورا:mashhur/بـ:bilan|توجه إلى=…ga yo‘l oldi=توجه:yo‘nalgan/إلى:ga|نشأ في=…da o‘sdi=نشأ:o‘sdi/في:da|من الأفضل أن=…yaxshiroq=من:dan/الأفضل:eng yaxshi/أن:ki"],
+["12","العالم من حولنا","Atrofimizdagi olam",198,
+"أجنحة=qanotlar|أليفة=uy hayvoni, ovsar|يمضغ=chaynaydi|حنون=mehribon|تمييز=farqlash|الغابة=o‘rmon|مفترسة=yirtqich|العشب=o‘t|الركض=yugurish|صوف=jun",
+"ترطيب الحرارة=Haroratni mo‘tadillashtirish=ترطيب:namlash/الحرارة:harorat|حاسة شم=Hid bilish sezgisi=حاسة:sezgi/شم:hidlash|يعتمد على=…ga tayanadi=يعتمد:tayanadi/على:ga|يتغذى على=…bilan oziqlanadi=يتغذى:oziqlanadi/على:bilan|أمور الحياة=Hayot ishlari=أمور:ishlar/الحياة:hayot|العديد من=Ko‘plab=العديد:ko‘p/من:dan"]
+];
+
+const $=id=>document.getElementById(id);
+const norm=s=>s.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g,"");
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+let W=[],P=[],items=[],cur=0;
+$("units").innerHTML=D.map((u,i)=>`<div class="ph" onclick="openU(${i})"><b style="color:var(--pri);min-width:22px">${u[0]}</b><div class="ar">${u[1]}</div><small>${u[2]}<br>${u[3]}-bet</small></div>`).join("");
+function show(id){["list","home","quiz","res"].forEach(k=>$(k).classList.toggle("hide",k!==id));$("sh").style.display="none";scrollTo(0,0)}
+function openU(i){const u=D[i];
+ W=u[4].split("|").map(s=>s.split("="));
+ P=u[5].split("|").map(s=>{const a=s.split("=");return [a[0],a[1],(a[2]||"").split("/").map(x=>x.split(":"))]});
+ items=[...W,...P.map(p=>[p[0],p[1]])];
+ $("ut").textContent=u[0]+"-bob: "+u[2];$("up").textContent="Kitobning "+u[3]+"-beti";
+ $("words").innerHTML=W.map((w,k)=>`<div class="card w" onclick="say(W[${k}][0])"><div class="ar">${w[0]}</div><div class="uz">${w[1]}</div></div>`).join("");
+ $("phr").innerHTML=P.map((p,k)=>`<div class="ph" onclick="openP(${k})"><div class="ar">${p[0]}</div><small>${p[1]}</small></div>`).join("");
+ show("home")}
+function toList(){show("list")}
+function openP(i){cur=i;const p=P[i];say(p[0]);$("sa").textContent=p[0];$("su").textContent=p[1];$("st").textContent="";
+ $("sc").innerHTML=p[2].map(c=>`<div class="chip"><div class="ar">${c[0]}</div><div>${c[1]}</div></div>`).join("");$("sh").style.display="block";}
+$("ss").onclick=()=>say(P[cur][0]);
+$("sm").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition,st=$("st");
+ if(!R){st.textContent="Mikrofon tekshiruvi bu brauzerda yo‘q (Chrome’da ishlaydi).";return}
+ const r=new R();r.lang="ar-SA";st.style.color="";st.textContent="Eshitmoqdaman… gapiring";
+ r.onresult=e=>{const t=e.results[0][0].transcript;const ok=norm(t)===norm(P[cur][0]);
+  st.style.color=ok?"var(--ok)":"var(--bad)";st.textContent=(ok?"✔ To‘g‘ri: ":"✘ Noto‘g‘ri, siz aytdingiz: ")+t};
+ r.onerror=()=>{st.style.color="var(--bad)";st.textContent="Eshitib bo‘lmadi, qayta urinib ko‘ring."};
+ r.start()};
+let qs=[],qi=0,sc=0,done=false;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function startQ(){qs=shuf(items);qi=0;sc=0;show("quiz");ask()}
+function ask(){done=false;const q=qs[qi];$("qa").textContent=q[0];$("qs").onclick=()=>say(q[0]);say(q[0]);
+ $("pb").style.width=(qi/qs.length*100)+"%";$("pn").textContent=(qi+1)+"/"+qs.length;$("nx").classList.add("hide");
+ const o=shuf([q[1],...shuf(items.filter(x=>x[1]!==q[1])).slice(0,3).map(x=>x[1])]);
+ $("opts").innerHTML=o.map(t=>`<button class="opt">${t}</button>`).join("");
+ [...document.querySelectorAll(".opt")].forEach(b=>b.onclick=()=>pick(b,q[1]))}
+function pick(b,ans){if(done)return;done=true;const ok=b.textContent===ans;if(ok)sc++;
+ b.classList.add(ok?"ok":"bad");
+ if(!ok)[...document.querySelectorAll(".opt")].find(x=>x.textContent===ans).classList.add("ok");
+ $("nx").classList.remove("hide")}
+function next(){qi++;if(qi>=qs.length){$("rt").textContent=sc+" / "+qs.length;show("res")}else ask()}
+function back(){show("home")}
+</script></body></html>
